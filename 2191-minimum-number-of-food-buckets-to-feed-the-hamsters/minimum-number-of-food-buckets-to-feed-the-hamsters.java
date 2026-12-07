@@ -1,15 +1,15 @@
 class Solution{
     public int minimumBuckets(String hamsters){
-        int n=hamsters.length(),count=0;
-        boolean[] bucket=new boolean[n];
-        for(int i=0;i<n;i++){
-            if(hamsters.charAt(i)=='H'){
-                if(i>0&&bucket[i-1])continue;
-                if(i+1<n&&hamsters.charAt(i+1)=='.'){
-                    bucket[i+1]=true;
+        char[] arr=hamsters.toCharArray();
+        int n=arr.length,count=0;
+        for(int i=n-1;i>=0;i--){
+            if(arr[i]=='H'){
+                if(i<n-1&&arr[i+1]=='B')continue;
+                if(i>0&&arr[i-1]=='.'){
+                    arr[i-1]='B';
                     count++;
-                }else if(i>0&&hamsters.charAt(i-1)=='.'){
-                    bucket[i-1]=true;
+                }else if(i<n-1&&arr[i+1]=='.'){
+                    arr[i+1]='B';
                     count++;
                 }else return -1;
             }
