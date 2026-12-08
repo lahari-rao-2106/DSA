@@ -1,10 +1,8 @@
 class Solution{
     public int minimumAverageDifference(int[] nums){
-        int n=nums.length;
-        long total=0;
+        long total=0,left=0,min=Long.MAX_VALUE;
+        int ans=0,n=nums.length;
         for(int x:nums)total+=x;
-        long left=0,min=Long.MAX_VALUE;
-        int ans=0;
         for(int i=0;i<n;i++){
             left+=nums[i];
             long a=left/(i+1);
