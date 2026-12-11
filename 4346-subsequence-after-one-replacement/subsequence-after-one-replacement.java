@@ -1,29 +1,13 @@
 class Solution{
     public boolean canMakeSubsequence(String s,String t){
-        int n=s.length(),m=t.length();
-        if(n>m)return false;
-        int[] left=new int[n];
-        int[] right=new int[n];
-        Arrays.fill(left,-1);
-        Arrays.fill(right,-1);
-        int j=0;
-        for(int i=0;i<n;i++){
-            while(j<m&&s.charAt(i)!=t.charAt(j))j++;
-            if(j==m)break;
-            left[i]=j++;
+        int n=s.length(),a=0,b=0;
+        for(int j=0;j<t.length();j++){
+            int oldA=a,oldB=b;
+            char c=t.charAt(j);
+            if(oldA<n&&s.charAt(oldA)==c)a=oldA+1;
+            if(oldB<n&&s.charAt(oldB)==c)b=oldB+1;
+            b=Math.max(b,oldA<n?oldA+1:oldA);
         }
-        j=m-1;
-        for(int i=n-1;i>=0;i--){
-            while(j>=0&&s.charAt(i)!=t.charAt(j))j--;
-            if(j<0)break;
-            right[i]=j--;
-        }
-        if(left[n-1]!=-1)return true;
-        for(int i=0;i<n;i++){
-            int l=i==0?-1:left[i-1];
-            int r=i==n-1?m:right[i+1];
-            if((i==0||l!=-1)&&(i==n-1||r!=-1)&&l+1<r)return true;
-        }
-        return false;
+        return b>=n;
     }
 }
