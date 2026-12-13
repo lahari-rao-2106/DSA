@@ -1,9 +1,13 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] arr=s.toCharArray();
-        for(int i=1;i<arr.length;i+=2){
-            arr[i]=(char)(arr[i-1]+(arr[i]-'0'));
+        StringBuilder ans=new StringBuilder();
+        for(int i=0;i<s.length();i++){
+            if(Character.isDigit(s.charAt(i))){
+                ans.append((char)(s.charAt(i-1)+(s.charAt(i)-'0')));
+            }else{
+                ans.append(s.charAt(i));
+            }
         }
-        return new String(arr);
+        return ans.toString();
     }
 }
