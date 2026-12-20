@@ -1,20 +1,18 @@
 class Solution{
     public long subArrayRanges(int[] nums){
-        return calculate(nums,true)-calculate(nums,false);
+        return process(nums,true)-process(nums,false);
     }
-    long calculate(int[] a,boolean max){
-        int n=a.length;
-        int[] st=new int[n+1];
-        int top=-1;
+    long process(int[] nums,boolean max){
+        int n=nums.length;
+        Deque<Integer> st=new ArrayDeque<>();
         long ans=0;
         for(int i=0;i<=n;i++){
-            while(top>=0&&(i==n||(max?a[st[top]]<a[i]:a[st[top]]>a[i]))){
-                int mid=st[top--];
-                int left=top<0?-1:st[top];
-                long count=(long)(mid-left)*(i-mid);
-                ans+=count*a[mid];
+            while(!st.isEmpty()&&(i==n||(max?nums[st.peek()]<nums[i]:nums[st.peek()]>nums[i]))){
+                int mid=st.pop();
+                int left=st.isEmpty()?-1:st.peek();
+                ans+=(long)(mid-left)*(i-mid)*nums[mid];
             }
-            if(i<n)st[++top]=i;
+            if(i<n)st.push(i);
         }
         return ans;
     }
