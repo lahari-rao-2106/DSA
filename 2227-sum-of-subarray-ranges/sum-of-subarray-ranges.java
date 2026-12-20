@@ -1,26 +1,20 @@
 class Solution{
     public long subArrayRanges(int[] nums){
-        return sumMax(nums)-sumMin(nums);
+        return calculate(nums,true)-calculate(nums,false);
     }
-    long sumMax(int[] nums){
+    long calculate(int[] a,boolean max){
+        int n=a.length;
+        int[] st=new int[n+1];
+        int top=-1;
         long ans=0;
-        for(int i=0;i<nums.length;i++){
-            int max=nums[i];
-            for(int j=i;j<nums.length;j++){
-                max=Math.max(max,nums[j]);
-                ans+=max;
+        for(int i=0;i<=n;i++){
+            while(top>=0&&(i==n||(max?a[st[top]]<a[i]:a[st[top]]>a[i]))){
+                int mid=st[top--];
+                int left=top<0?-1:st[top];
+                long count=(long)(mid-left)*(i-mid);
+                ans+=count*a[mid];
             }
-        }
-        return ans;
-    }
-    long sumMin(int[] nums){
-        long ans=0;
-        for(int i=0;i<nums.length;i++){
-            int min=nums[i];
-            for(int j=i;j<nums.length;j++){
-                min=Math.min(min,nums[j]);
-                ans+=min;
-            }
+            if(i<n)st[++top]=i;
         }
         return ans;
     }
