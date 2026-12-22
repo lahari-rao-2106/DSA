@@ -2,10 +2,21 @@ class Solution{
     public int minDeletion(String s,int k){
         int[] freq=new int[26];
         for(char c:s.toCharArray())freq[c-'a']++;
-        PriorityQueue<Integer> pq=new PriorityQueue<>();
-        for(int x:freq)if(x>0)pq.offer(x);
+        int distinct=0;
+        for(int x:freq)if(x>0)distinct++;
         int ans=0;
-        while(pq.size()>k)ans+=pq.poll();
+        while(distinct>k){
+            int min=Integer.MAX_VALUE,index=-1;
+            for(int i=0;i<26;i++){
+                if(freq[i]>0&&freq[i]<min){
+                    min=freq[i];
+                    index=i;
+                }
+            }
+            ans+=freq[index];
+            freq[index]=0;
+            distinct--;
+        }
         return ans;
     }
 }
