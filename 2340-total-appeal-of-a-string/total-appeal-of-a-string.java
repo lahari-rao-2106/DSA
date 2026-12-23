@@ -1,13 +1,13 @@
 class Solution{
     public long appealSum(String s){
-        int n=s.length();
-        int[] last=new int[26];
-        Arrays.fill(last,-1);
-        long ans=0;
-        for(int i=0;i<n;i++){
-            int c=s.charAt(i)-'a';
-            ans+=(long)(i-last[c])*(n-i);
-            last[c]=i;
+        HashMap<Character,Integer> map=new HashMap<>();
+        long ans=0,curr=0;
+        for(int i=0;i<s.length();i++){
+            char c=s.charAt(i);
+            int prev=map.getOrDefault(c,-1);
+            curr+=i-prev;
+            ans+=curr;
+            map.put(c,i);
         }
         return ans;
     }
