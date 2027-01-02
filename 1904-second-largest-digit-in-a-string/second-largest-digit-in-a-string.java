@@ -1,12 +1,12 @@
 class Solution{
     public int secondHighest(String s){
-        HashSet<Integer> set=new HashSet<>();
+        TreeSet<Integer> set=new TreeSet<>(Collections.reverseOrder());
         for(char c:s.toCharArray()){
-            if(Character.isDigit(c))set.add(c-'0');
+            if(c>='0'&&c<='9')set.add(c-'0');
         }
-        ArrayList<Integer> list=new ArrayList<>(set);
-        Collections.sort(list);
-        if(list.size()<2)return -1;
-        return list.get(list.size()-2);
+        if(set.size()<2)return -1;
+        Iterator<Integer> it=set.iterator();
+        it.next();
+        return it.next();
     }
 }
