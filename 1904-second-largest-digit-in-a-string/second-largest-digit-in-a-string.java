@@ -1,12 +1,17 @@
 class Solution{
     public int secondHighest(String s){
-        TreeSet<Integer> set=new TreeSet<>(Collections.reverseOrder());
+        int first=-1,second=-1;
         for(char c:s.toCharArray()){
-            if(c>='0'&&c<='9')set.add(c-'0');
+            if(c>='0'&&c<='9'){
+                int num=c-'0';
+                if(num>first){
+                    second=first;
+                    first=num;
+                }else if(num>second&&num<first){
+                    second=num;
+                }
+            }
         }
-        if(set.size()<2)return -1;
-        Iterator<Integer> it=set.iterator();
-        it.next();
-        return it.next();
+        return second;
     }
 }
